@@ -1,0 +1,40 @@
+﻿@model List<Glink_MVC_Training.Models.PostViewModel>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">자유 게시판</h1>
+</div>
+
+<div class="text-right">
+    <a asp-action="Create" class="btn btn-success">새 글 쓰기</a>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>작성자</th>
+            <th>날짜</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.No</td>
+
+                <td>
+                    <a asp-controller="Home" asp-action="Detail" asp-route-noteNo="@item.No">
+                        @item.Title
+                    </a>
+                </td>
+                <td>@item.Writer</td>
+                <td>@item.CreateDate</td>
+            </tr>
+        }
+    </tbody>
+</table>

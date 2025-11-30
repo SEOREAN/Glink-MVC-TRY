@@ -1,0 +1,30 @@
+﻿@model Glink_MVC_Training.Models.PostViewModel
+
+<div class="text-center">
+    <h2>@Model.No 번 게시글 상세 보기</h2>
+</div>
+
+<hr />
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2"> 제목 </dt>
+        <dd class="col-sm-10"> @Model.Title </dd>
+
+        <dt class="col-sm-2"> 작성자 </dt>
+        <dd class="col-sm-10"> @Model.Writer </dd>
+
+        <dt class="col-sm-2"> 작성일 </dt>
+        <dd class="col-sm-10"> @Model.CreateDate </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Index" class="btn btn-primary">목록으로 돌아가기</a>
+    <a asp-action="Edit" asp-route-noteNo="@Model.No" class="btn btn-warning">수정하기</a>
+</div>
+
+
+<form asp-action="Delete" asp-route-noteNo="@Model.No" method="post">
+    <button type="submit" class="btn btn-danger" onclick="return confirm('정말 지우시겠습니까?');">삭제하기</button>
+</form>
